@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Price Prediction</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#4facfe,#00f2fe);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            background:white;
+            padding:40px;
+            border-radius:10px;
+            width:350px;
+            text-align:center;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+            border-radius:5px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            border:none;
+            background:#007BFF;
+            color:white;
+            font-size:16px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+    </style>
+
+</head>
+
+<body>
+<div class="container">
+
+<h2>📈 Stock Price Prediction</h2>
+<form action="/predict" method="POST">
+
+    Open Value:
+    <input type="text" name="open_value"><br>
+
+    High Value:
+    <input type="text" name="high_value"><br>
+
+    Low Value:
+    <input type="text" name="low_value"><br>
+
+    Last Value:
+    <input type="text" name="last_value"><br>
+
+    Turnover:
+    <input type="text" name="turnover"><br>
+
+    <input type="submit" value="Predict">
+
+</form>
+
+<h3>{{ prediction_text }}</h3>
+
+</div>
+
+</body>
+</html>
