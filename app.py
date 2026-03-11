@@ -1,7 +1,7 @@
 from flask import Flask, request, render_template
 import pickle
 import numpy as np
-
+import os
 # create flask server
 app = Flask(__name__)
 
@@ -27,4 +27,5 @@ def predict():
                            prediction_text=f"Predicted Price: {prediction[0]}")
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
